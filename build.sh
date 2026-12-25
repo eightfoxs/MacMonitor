@@ -3,6 +3,7 @@
 # 用法：./build.sh          编译到 build/MacMonitor.app
 #       ./build.sh run      编译并启动
 #       ./build.sh install  编译、安装到 /Applications 并启动（开机自启需要固定路径）
+#       ./build.sh dmg      编译并打包成可拖拽安装的 DMG（build/MacMonitor-v<版本>-arm64.dmg）
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -47,5 +48,36 @@ case "${1:-}" in
         cp -R "$APP" /Applications/
         echo "已安装到 /Applications/MacMonitor.app"
         open /Applications/MacMonitor.app
+        ;;
+    dmg)
+        VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Resources/Info.plist)
+        DMG="build/MacMonitor-v${VERSION}-arm64.dmg"
+        STAGE="build/dmg-stage"
+        rm -rf "$STAGE" "$DMG"
+        mkdir -p "$STAGE"
+        cp -R "$APP" "$STAGE/"
+        ln -s /Applications "$STAGE/Applications"
+        cat <<'EOF' > "$STAGE/首次打开必读.txt"
+MacMonitor 安装说明 / Installation Guide
+
+1. 将 MacMonitor.app 拖动到 Applications（应用程序）文件夹中。
+   Drag MacMonitor.app into the Applications folder.
+
+2. 若首次打开提示「已损坏，无法打开」或「无法验证开发者」（因开源版本未进行
+   Apple 开发者公证），请打开「终端（Terminal）」执行一次以下命令后重新打开：
+   If macOS warns that the app is damaged or from an unidentified developer
+   (unsigned open-source build), run this command once in Terminal:
+
+   xattr -cr /Applications/MacMonitor.app
+
+项目主页 / Project: https://github.com/eightfoxs/MacMonitor
+EOF
+        hdiutil create \
+            -volname "MacMonitor" \
+            -srcfolder "$STAGE" \
+            -ov -format UDZO \
+            "$DMG"
+        rm -rf "$STAGE"
+        echo "已生成 $DMG"
         ;;
 esac

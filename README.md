@@ -37,9 +37,9 @@ A lightweight, native macOS system monitor and fan controller built for **Apple 
 
 ## Installation & Building
 
-### 1. Run a Pre-Built `.app`
+### 1. Run a Pre-Built `.dmg` / `.app`
 
-1. Move `MacMonitor.app` to `/Applications`.
+1. Download the latest `MacMonitor-v*-arm64.dmg` from [Releases](https://github.com/eightfoxs/MacMonitor/releases), open it, and drag `MacMonitor.app` into **Applications**.
 2. **If macOS warns that the app is damaged or from an unidentified developer** (unsigned / ad-hoc builds), remove the quarantine attribute once in Terminal:
    ```bash
    xattr -cr /Applications/MacMonitor.app
@@ -59,6 +59,9 @@ No Xcode project is required — build directly with the provided script or Swif
 
 # Build, install to /Applications, and launch (recommended for Launch at Login)
 ./build.sh install
+
+# Build and package a drag-to-Applications DMG (build/MacMonitor-v*-arm64.dmg)
+./build.sh dmg
 ```
 
 Optional Developer ID signing:

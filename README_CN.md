@@ -37,11 +37,11 @@
 
 ## 安装与编译
 
-### 1. 直接运行打包好的 `.app`
+### 1. 直接下载安装包（`.dmg`）
 
-1. 将 `MacMonitor.app` 拖入 `/Applications`（应用程序）文件夹。
+1. 前往 [Releases](https://github.com/eightfoxs/MacMonitor/releases) 下载最新的 `MacMonitor-v*-arm64.dmg`，双击打开后将 `MacMonitor.app` 拖入右侧的 **Applications（应用程序）** 文件夹。
 2. **首次打开若提示「已损坏，无法打开」或「无法验证开发者」**：
-   对于未经过 Apple Developer 签名与公证的本地构建版本，请在「终端」运行一次以下命令移除隔离属性后再打开：
+   对于未经过 Apple Developer 签名与公证的开源构建版本，请在「终端」运行一次以下命令移除隔离属性后再打开：
    ```bash
    xattr -cr /Applications/MacMonitor.app
    ```
@@ -60,6 +60,9 @@
 
 # 编译并安装到 /Applications 后启动（开机自启建议先安装到应用程序目录）
 ./build.sh install
+
+# 编译并打包为可拖拽安装的 DMG（build/MacMonitor-v*-arm64.dmg）
+./build.sh dmg
 ```
 
 如需使用自己的 Apple Developer ID 证书签名：
