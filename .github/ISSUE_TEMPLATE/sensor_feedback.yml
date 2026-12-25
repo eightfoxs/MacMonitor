@@ -1,0 +1,33 @@
+name: Apple Silicon Sensor & Fan Compatibility / 芯片传感器与风扇兼容反馈
+description: Report sensor readings or fan control results on M1/M2/M3/M4/M5 Macs
+labels: ["compatibility", "hardware"]
+body:
+  - type: input
+    id: chip
+    attributes:
+      label: Chip & Mac Model / 芯片与机型
+      placeholder: e.g. M4 Max MacBook Pro 16" / M3 MacBook Air
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS Version / 系统版本
+      placeholder: e.g. macOS 15.3
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: What works on your Mac? / 功能状态勾选
+      options:
+        - label: CPU & GPU temperature readings look normal / CPU、GPU 温度读数正常
+        - label: CPU, GPU, and system power (W) readings look normal / 功耗（W）读数正常
+        - label: Fan RPM reading works (if applicable) / 风扇转速读取正常
+        - label: Manual fan modes (Balanced / Strong / Full / Custom) take effect / 风扇手动模式生效
+        - label: Fan returns to automatic after switching back or waking from sleep / 切回自动或休眠唤醒后恢复正常
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional Details / 补充说明
+      description: Mention any `--` readings, abnormal jumps, or helper errors.
